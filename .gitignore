@@ -2,6 +2,9 @@
 # Nothing here is served; safe to delete once you're happy with the build.
 _unused/
 
+# Local preview config — points at a machine-specific temp path
+.claude/
+
 # Working notes from the sessions that built this
 _notes/
 
