@@ -1,0 +1,8 @@
+# Unreferenced template leftovers, kept locally in case they are wanted back.
+# Nothing here is served; safe to delete once you're happy with the build.
+_unused/
+
+# Working notes from the sessions that built this
+_notes/
+
+.DS_Store

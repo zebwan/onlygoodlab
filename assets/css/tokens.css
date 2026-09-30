@@ -1,0 +1,294 @@
+/* ==========================================================================
+   Only Good Lab — design tokens
+   Structure mirrors the Arpeggio template; every colour and face is OGL's own,
+   sampled from the Company Profile + Rate Card PDFs. See BRAND.md.
+   ========================================================================== */
+
+:root {
+  /* ---- OGL palette --------------------------------------------------
+     Every value below was sampled pixel-wise from the supplied PDFs at
+     120–200dpi. The source of each one is named so it can be re-checked.
+     -------------------------------------------------------------------- */
+  --ink:            #04060C;   /* rate card ground, all pages            */
+  --ink-2:          #05132F;   /* profile cover, deep navy corner        */
+  --navy:           #012852;   /* profile p3 mid navy                    */
+  --navy-deep:      #011A2F;   /* profile p28 contact navy               */
+
+  /* OGL has no flat brand blue. Every blue fill on the rate card is the SAME
+     vertical linear ramp, applied at different heights — verified on the native
+     794x1123 embedded bitmap of page 2: the Starter and Advanced price pills are
+     pixel-identical over their 50px height, the featured card runs the identical
+     endpoints over 488px, and both are linear to within 1/255 at the midpoint
+     (B channel slope -2.333/px on the pill). Treat the ramp as the brand colour. */
+  --blue-top:       #0466C7;   /* ramp start                             */
+  --blue-deep:      #002856;   /* ramp end                               */
+  --blue-grad:      linear-gradient(180deg, #0466C7 0%, #002856 100%);
+  /* Display type uses a SHALLOWER ramp — same start, stops short of the dark end.
+     Measured down the cap height of "MANAGEMENT": #0360BD -> #013F7F over ~64px.
+     Do not reuse --blue-grad on type; it goes too dark at the baseline. */
+  --blue-grad-text: linear-gradient(180deg, #0463C1 0%, #013F7F 100%);
+  --blue:           #02478F;   /* the ramp's midpoint = flat equivalent  */
+  --blue-link:      #0356AA;   /* upper-mid ramp, flat blue on paper     */
+  --blue-glow:      #024C90;   /* profile cover hotspot                  */
+  /* OGL's MASTER RAMP. The full-width bar along the bottom of 16 of the 28
+     profile slides is a single linear gradient; fitted across 2880px at 144dpi
+     the channels run R +0.0027/px, G -0.0461/px, B -0.0789/px with a max
+     residual of 2.9/255 (~1.1%). Every blue in both documents is a slice of it —
+     the rate card's pill gradient is the 25%–73% segment. Read new blues off
+     this ramp at a percentage rather than picking them. */
+  --blue-ramp:      linear-gradient(90deg, #008AFF 0%, #070319 100%);
+  /* Ramp 0%. Fitted from the 16 slides; the single measured pixel at x=0 is
+     #0088FC, 2/255 away. 5.87:1 on --ink, so this is the only blue OGL actually
+     uses that clears AA for small text on their own dark ground. */
+  --blue-lift:      #008AFF;
+
+  --paper:          #F0F0F0;   /* rate-card side cards                   */
+  --paper-2:        #E7E1E1;   /* profile off-white body panel           */
+  --white:          #FFFFFF;
+  --grey:           #8A93A3;   /* secondary text on dark  (derived)      */
+  --grey-dim:       #5A6475;   /* tertiary / rules        (derived)      */
+  --grey-ink:       #4A5260;   /* secondary text on paper (derived)      */
+
+  /* ---- Semantic roles ------------------------------------------------ */
+  --bg:             var(--ink);
+  --bg-alt:         var(--ink-2);
+  --fg:             var(--white);
+  --fg-dim:         var(--grey);
+  /* The template's single accent token is #FF4400. This is its OGL replacement:
+     every place Arpeggio uses orange, this site uses OGL blue. Small UI text on
+     the dark ground uses --blue-lift so it stays legible; large/bold accent
+     elements use --blue-top, which is the true top of the measured ramp. */
+  --accent:         var(--blue-lift);
+  --accent-solid:   var(--blue-top);
+  --accent-deep:    var(--blue);
+  --rule:           rgba(255,255,255,.14);
+  --rule-soft:      rgba(255,255,255,.08);
+
+  /* On paper (inverted) panels */
+  --paper-fg:       #0A1220;
+  --paper-fg-dim:   var(--grey-ink);
+  --paper-rule:     rgba(10,18,32,.13);
+
+  /* ---- Signature gradients (OGL's own) ------------------------------- */
+  --grad-cover:
+    radial-gradient(120% 95% at 8% 4%,  #0B6EC4 0%, rgba(2,76,144,0) 58%),
+    radial-gradient(110% 80% at 92% 78%, #063560 0%, rgba(6,53,96,0) 62%),
+    linear-gradient(152deg, #05132F 0%, #041028 46%, #02070B 100%);
+  --grad-contact:
+    linear-gradient(178deg, #0B5CB8 0%, #073E7E 34%, #02233F 68%, #011A2F 100%);
+  /* Both of these ARE the one measured ramp — the card simply stretches it. */
+  --grad-blue-card: var(--blue-grad);
+  --grad-blue-cta:  var(--blue-grad);
+  /* faint engineering grid used across the rate card */
+  --grid-lines:
+    linear-gradient(rgba(94,150,214,.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(94,150,214,.055) 1px, transparent 1px);
+  --grid-size: 40px 40px;
+
+  /* ---- Type ---------------------------------------------------------- */
+  /* OGL sets everything in a Helvetica-class grotesque; Inter is the web match. */
+  --font-sans: "Inter", "Inter Display", -apple-system, "Helvetica Neue", Arial, sans-serif;
+  /* Heavy condensed display — the rate card's "RATE CARD" / "BUILD YOUR BRAND" face. */
+  --font-condensed: "Anton", "Inter", "Helvetica Neue", Arial, sans-serif;
+  /* Signature script — OGL cover's "We Are Your" is Amsterdam-Three, which is
+     embedded subsetted in the PDF and unusable on the web. Parisienne matches its
+     monoline weight, slant and loop geometry; the high-contrast scripts (Great
+     Vibes, Pinyon, Tangerine) do not. Occupies the slot Arpeggio gives Playfair. */
+  --font-script: "Parisienne", "Snell Roundhand", cursive;
+
+  --fs-eyebrow:   13px;
+  --fs-body:      17px;
+  --fs-body-lg:   19px;
+  --fs-lead:      22px;
+  --fs-h3:        clamp(26px, 2.2vw, 34px);
+  --fs-h2:        clamp(40px, 4.6vw, 68px);
+  --fs-h1:        clamp(52px, 7.2vw, 108px);
+  --fs-mega:      clamp(74px, 15.6vw, 232px);   /* the wordmark slab      */
+
+  --lh-tight:     0.92;
+  --lh-head:      1.04;
+  --lh-body:      1.55;
+
+  --ls-tight:     -0.035em;
+  --ls-head:      -0.025em;
+  --ls-eyebrow:   0.10em;
+
+  /* ---- Layout -------------------------------------------------------- */
+  --maxw:         1320px;
+  --gutter:       clamp(20px, 3.6vw, 56px);
+  --sec-pad:      clamp(72px, 9vw, 152px);
+  --radius:       16px;
+  --radius-lg:    26px;
+  --radius-pill:  999px;
+
+  /* ---- Motion (mirrors the template's Framer transitions) ------------- */
+  --ease-out:     cubic-bezier(0.44, 0, 0.56, 1);
+  --ease-hero:    cubic-bezier(0.5, 0.26, 0.31, 1.01);
+  --t-fast:       .2s;
+  --t-med:        .45s;
+  --t-slow:       .9s;
+}
+
+/* ==========================================================================
+   Reset
+   ========================================================================== */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body, h1, h2, h3, h4, h5, h6, p, figure, blockquote, dl, dd { margin: 0; }
+ul[class], ol[class] { list-style: none; margin: 0; padding: 0; }
+img, video, svg { display: block; max-width: 100%; }
+button, input, textarea, select { font: inherit; color: inherit; }
+a { color: inherit; text-decoration: none; }
+
+html {
+  scroll-behavior: smooth;
+  background: var(--bg);
+}
+body {
+  font-family: var(--font-sans);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  color: var(--fg);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  /* `clip`, not `hidden`: overflow-x:hidden turns body into a scroll container,
+     which silently kills every position:sticky descendant — including the
+     showcase pin, which is the page's signature effect. */
+  overflow-x: clip;
+}
+body.is-locked { overflow: hidden; }
+
+/* ==========================================================================
+   Typography primitives
+   ========================================================================== */
+.h1, .h2, .h3 { font-weight: 600; letter-spacing: var(--ls-head); line-height: var(--lh-head); }
+.h1 { font-size: var(--fs-h1); letter-spacing: var(--ls-tight); }
+.h2 { font-size: var(--fs-h2); }
+.h3 { font-size: var(--fs-h3); }
+
+/* OGL rate-card headline: two stacked condensed lines, line 2 in brand blue */
+.stack-head {
+  font-family: var(--font-condensed);
+  font-weight: 400;
+  text-transform: uppercase;
+  line-height: .88;
+  letter-spacing: .005em;
+  font-size: var(--fs-h1);
+}
+.stack-head .l1 { color: var(--paper); display: block; }
+.stack-head .l2 {
+  display: block;
+  /* the rate card's blue display half is gradient-filled type */
+  background: var(--blue-grad-text);
+  -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent; color: var(--blue);
+}
+
+/* OGL cover accent — the script line that sits above a big caps word */
+.script {
+  font-family: var(--font-script);
+  font-weight: 400;
+  font-size: clamp(38px, 5.4vw, 86px);
+  line-height: 1.05;
+  color: var(--white);
+}
+
+.eyebrow {
+  font-size: var(--fs-eyebrow);
+  letter-spacing: var(--ls-eyebrow);
+  text-transform: uppercase;
+  color: var(--fg-dim);
+  font-weight: 500;
+}
+
+.lead  { font-size: var(--fs-lead); line-height: 1.45; color: var(--fg); }
+.muted { color: var(--fg-dim); }
+
+/* ==========================================================================
+   Shared furniture
+   ========================================================================== */
+.wrap { width: 100%; max-width: var(--maxw); margin-inline: auto; padding-inline: var(--gutter); }
+.section { padding-block: var(--sec-pad); position: relative; }
+
+/* the faint blue grid + corner glows OGL uses behind dark sections */
+.field { position: relative; background: var(--ink); isolation: isolate; }
+.field::before {
+  content: ""; position: absolute; inset: 0; z-index: -2;
+  background-image: var(--grid-lines); background-size: var(--grid-size);
+  mask-image: radial-gradient(130% 100% at 50% 0%, #000 0%, transparent 78%);
+}
+.field::after {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(48% 40% at 3% 22%,  rgba(6,110,190,.28) 0%, transparent 70%),
+    radial-gradient(44% 38% at 98% 72%, rgba(4,83,172,.22) 0%, transparent 72%);
+}
+
+/* OGL's outlined pill badge (cover + every rate-card page) */
+.pill {
+  display: inline-flex; align-items: center; gap: .6em;
+  padding: .72em 1.5em;
+  border: 1.5px solid var(--blue-top);
+  border-radius: var(--radius-pill);
+  background: rgba(4,12,26,.55);
+  font-size: 15px; font-weight: 500; letter-spacing: .005em;
+  color: var(--white);
+  transition: background var(--t-fast) var(--ease-out), border-color var(--t-fast) var(--ease-out);
+}
+a.pill:hover { background: rgba(46,134,232,.20); border-color: var(--blue-lift); }
+
+/* Buttons */
+.btn {
+  display: inline-flex; align-items: center; gap: .65em;
+  padding: 1.02em 1.9em; border-radius: var(--radius-pill);
+  font-size: 15px; font-weight: 600; letter-spacing: .005em;
+  border: 1px solid transparent; cursor: pointer;
+  transition: transform var(--t-fast) var(--ease-out),
+              background var(--t-fast) var(--ease-out),
+              color var(--t-fast) var(--ease-out),
+              border-color var(--t-fast) var(--ease-out);
+}
+.btn:hover { transform: translateY(-2px); }
+.btn--primary { background: var(--grad-blue-cta); color: var(--white); }
+.btn--primary:hover { background: linear-gradient(180deg,#0A7AE4 0%,#02417F 100%); }
+.btn--ghost { border-color: var(--rule); color: var(--white); background: transparent; }
+.btn--ghost:hover { border-color: var(--blue-lift); background: rgba(46,134,232,.14); }
+.btn--paper { background: var(--paper); color: var(--paper-fg); }
+.btn--paper:hover { background: #fff; }
+.btn .arr { transition: transform var(--t-fast) var(--ease-out); }
+.btn:hover .arr { transform: translateX(4px); }
+
+/* Paper card — the white panels OGL floats on black */
+.card-paper {
+  background: var(--paper); color: var(--paper-fg);
+  border-radius: var(--radius-lg); padding: clamp(24px,2.6vw,38px);
+}
+.card-paper .muted { color: var(--paper-fg-dim); }
+/* the "popular" tier — solid brand blue */
+.card-blue {
+  background: var(--grad-blue-card);
+  color: var(--white); border-radius: var(--radius-lg);
+  padding: clamp(24px,2.6vw,38px);
+}
+
+/* Hairline rule that runs between a title and its right-hand label */
+.rule-row { display: flex; align-items: baseline; gap: 24px; width: 100%; }
+.rule-row .line { flex: 1; height: 1px; background: var(--rule); }
+
+/* ==========================================================================
+   Motion primitives — driven by assets/js/motion.js
+   ========================================================================== */
+/* Elements marked for reveal start hidden only when JS is available, so the
+   page still reads correctly with JS off. */
+.js [data-reveal] { opacity: 0; will-change: transform, opacity; }
+.js [data-reveal].is-in { opacity: 1; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .js [data-reveal] { opacity: 1 !important; transform: none !important; }
+  *, *::before, *::after {
+    animation-duration: .001ms !important; animation-iteration-count: 1 !important;
+    transition-duration: .001ms !important;
+  }
+}

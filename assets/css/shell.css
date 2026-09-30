@@ -1,0 +1,246 @@
+/* ==========================================================================
+   Only Good Lab — site shell: top nav, menu overlay, footer
+   Mirrors the Arpeggio template's chrome:
+     nav  = social abbreviations left · wordmark centre · hamburger right
+     menu = full-screen overlay, studio line + live clock left, big links right
+     foot = 3-column (sitemap | newsletter | social rows) over a bottom bar
+   ========================================================================== */
+
+/* ------------------------------------------------------------------ nav -- */
+.nav {
+  position: fixed; inset: 0 0 auto 0; z-index: 90;
+  height: 70px; display: flex; align-items: center;
+  padding-inline: var(--gutter);
+}
+/* The original's bar never changes on scroll — no background, no shrink, no
+   hide-on-scroll-down. The only chrome that moves is the wordmark layer, which
+   brings its own blur bar with it. */
+
+.nav__inner { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; width: 100%; }
+
+.nav__social { display: flex; gap: 22px; }
+.nav__social a {
+  font-size: 13px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase;
+  color: var(--accent);
+  transition: color var(--t-fast) var(--ease-out), opacity var(--t-fast) var(--ease-out);
+}
+.nav__social a:hover { color: var(--white); }
+
+/* The centre slot is occupied by the fixed wordmark layer (see .logolayer),
+   so the bar itself only holds a hit target for the mark in the menu. */
+.nav__mark {
+  justify-self: center; display: flex; align-items: center; gap: 9px;
+}
+.nav__mark .nav__glyph { width: 26px; height: auto; color: var(--white); }
+.nav__mark .wm { font-weight: 700; font-size: 17px; letter-spacing: -.02em; color: var(--white); }
+.nav__mark .wm sup { font-size: .48em; vertical-align: super; opacity: .75; }
+.nav__inner > .nav__spacer { justify-self: center; }
+
+/* ---------------------------------------------------- wordmark layer --- */
+.logolayer { position: fixed; inset: 0; z-index: 7; pointer-events: none; }
+.logolayer__wm {
+  position: fixed; left: 50%; transform: translateX(-50%);
+  white-space: nowrap; line-height: .78; letter-spacing: -.048em;
+  font-weight: 700; color: var(--accent-solid); pointer-events: auto;
+  transition: font-size .6s var(--ease-out), top .6s var(--ease-out),
+              letter-spacing .6s var(--ease-out);
+}
+.logolayer.is-min .logolayer__wm { letter-spacing: -.02em; color: var(--white); }
+.logolayer__wm sup { font-size: .10em; vertical-align: super; opacity: .8; }
+.logolayer.is-min .logolayer__wm sup { font-size: .42em; }
+
+/* the blurred bar that rides in behind the minimized wordmark */
+.nav-blur {
+  position: fixed; top: 0; left: 0; width: 100%; height: 90px; z-index: 6;
+  pointer-events: none; opacity: 0;
+  transition: opacity .6s var(--ease-out);
+  backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+  -webkit-mask-image: linear-gradient(to bottom, #000 0, #000 45%, transparent 100%);
+          mask-image: linear-gradient(to bottom, #000 0, #000 45%, transparent 100%);
+}
+
+/* ----------------------------------------------------------- loader --- */
+.loader {
+  position: fixed; inset: 0; z-index: 2147483647; display: flex;
+  pointer-events: auto; overflow: hidden; contain: strict;
+}
+.loader span {
+  flex: 1; background: var(--ink); margin-right: -1px;
+  transform-origin: top; will-change: transform;
+}
+html.is-loading, html.is-loading body { overflow: hidden !important; }
+
+/* ----------------------------------------------------------- cursor --- */
+.cursor {
+  position: fixed; top: 0; left: 0; z-index: 2147483000;
+  opacity: 0;
+  width: 8px; height: 8px; border-radius: 50%;
+  background: var(--white); mix-blend-mode: difference;
+  pointer-events: none; will-change: transform;
+  transition: width .28s var(--ease-out), height .28s var(--ease-out),
+              opacity .2s var(--ease-out);
+}
+.cursor.is-live { opacity: 1; }
+.cursor.is-big { width: 48px; height: 48px; }
+.cursor.is-down { opacity: .55; }
+@media (pointer: coarse) { .cursor { display: none; } }
+
+/* Hamburger — three stacked rules, the template's signature */
+/* Two rules, not three: 70px wide, 3px tall, 5px apart. On hover the gap opens
+   to 23px. Measured off the live nav. */
+.burger {
+  justify-self: end; background: none; border: 0; cursor: pointer;
+  position: relative; width: 70px; height: 70px; padding: 0;
+}
+.burger span {
+  position: absolute; right: 0; display: block; height: 3px; width: 70px;
+  background: var(--accent);
+  transition: top .25s var(--ease-out), bottom .25s var(--ease-out),
+              width .25s var(--ease-out), transform .3s var(--ease-out),
+              opacity .2s var(--ease-out);
+}
+.burger span:nth-child(1) { top: 30px; }
+.burger span:nth-child(2) { top: 38px; }
+.burger:hover span:nth-child(1) { top: 21px; }
+.burger:hover span:nth-child(2) { top: 47px; }
+/* close variant: the two rules collapse onto one another and cross */
+.burger.is-close span { top: 33px !important; width: 40px; right: 15px; }
+.burger.is-close span:nth-child(1) { transform: rotate(45deg); }
+.burger.is-close span:nth-child(2) { transform: rotate(-45deg); }
+.burger.is-close:hover span { width: 60px; right: 5px; }
+
+/* ------------------------------------------------------------- overlay -- */
+.menu {
+  position: fixed; inset: 0; z-index: 100;
+  display: grid; grid-template-rows: 70px 1fr;
+  padding-inline: var(--gutter);
+  background: rgba(4,8,18,.90);
+  backdrop-filter: blur(26px) saturate(120%); -webkit-backdrop-filter: blur(26px) saturate(120%);
+  opacity: 0; visibility: hidden; pointer-events: none;
+  transition: opacity var(--t-med) var(--ease-out), visibility var(--t-med);
+}
+.menu.is-open { opacity: 1; visibility: visible; pointer-events: auto; }
+
+.menu__top { display: flex; align-items: center; justify-content: space-between; }
+.menu__close {
+  background: none; border: 0; cursor: pointer; color: var(--accent);
+  width: 46px; height: 46px; display: grid; place-items: center;
+  transition: transform var(--t-med) var(--ease-out), color var(--t-fast) var(--ease-out);
+}
+.menu__close:hover { transform: rotate(90deg); color: var(--white); }
+.menu__close svg { width: 30px; height: 30px; }
+
+.menu__body {
+  display: grid; grid-template-columns: 1fr auto; gap: 40px;
+  align-content: center; padding-bottom: 6vh;
+}
+
+.menu__studio .h2 { max-width: 12ch; }
+.menu__studio .h2 em { font-style: normal; color: var(--accent); }
+.menu__clock {
+  font-size: clamp(34px, 4vw, 56px); font-weight: 500; letter-spacing: -.03em;
+  font-variant-numeric: tabular-nums; margin-top: 6vh; line-height: 1;
+}
+.menu__tz { font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--fg-dim); margin-top: 10px; }
+
+.menu__links { display: grid; justify-items: end; align-content: center; }
+.menu__links a {
+  font-size: clamp(38px, 5.6vw, 84px); font-weight: 600; letter-spacing: -.035em;
+  line-height: 1.06; color: var(--white);
+  transition: color var(--t-fast) var(--ease-out), opacity var(--t-fast) var(--ease-out);
+}
+.menu__links a:hover { color: var(--accent); }
+.menu__links a.is-current { color: var(--accent); }
+.menu__legal { display: grid; justify-items: end; gap: 4px; margin-top: 4vh; }
+.menu__legal a { font-size: 16px; color: var(--fg-dim); }
+.menu__legal a:hover { color: var(--white); }
+
+/* --------------------------------------------------------------- foot -- */
+.foot { background: var(--ink); border-top: 1px solid var(--rule-soft); position: relative; }
+
+/* the script + caps sign-off that sits above the footer grid */
+.foot__sign {
+  text-align: center; padding-block: clamp(46px, 6vw, 88px) clamp(30px, 3.4vw, 50px);
+}
+.foot__sign .script { display: block; color: rgba(255,255,255,.34); }
+.foot__sign .caps {
+  display: block; font-family: var(--font-condensed); text-transform: uppercase;
+  font-size: clamp(38px, 6.4vw, 104px); line-height: .9; letter-spacing: .01em;
+  color: rgba(255,255,255,.12); margin-top: -.12em;
+}
+
+.foot__grid {
+  display: grid; grid-template-columns: 1.1fr 1fr 1.05fr .95fr;
+  border-top: 1px solid var(--rule-soft);
+}
+.foot__col { padding: clamp(28px,3vw,46px) clamp(22px,2.4vw,40px); border-right: 1px solid var(--rule-soft); }
+.foot__col:last-child { border-right: 0; }
+.foot__col h4 { font-size: var(--fs-eyebrow); letter-spacing: var(--ls-eyebrow);
+  text-transform: uppercase; color: var(--fg-dim); font-weight: 500; margin-bottom: 20px; }
+
+.foot__links { display: grid; gap: 11px; }
+.foot__links a {
+  font-size: clamp(20px,1.6vw,26px); font-weight: 500; letter-spacing: -.02em;
+  width: fit-content; position: relative;
+}
+.foot__links a::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: -3px; height: 1.5px;
+  background: var(--accent); transform: scaleX(0); transform-origin: left;
+  transition: transform var(--t-med) var(--ease-out);
+}
+.foot__links a:hover::after { transform: scaleX(1); }
+
+.foot__news .h3 { margin-bottom: 12px; }
+.foot__form { display: flex; align-items: center; gap: 12px; border-bottom: 1px solid var(--rule); padding-bottom: 12px; margin-top: 24px; }
+.foot__form input { flex: 1; background: none; border: 0; outline: none; color: var(--white); font-size: 18px; }
+.foot__form input::placeholder { color: var(--fg-dim); }
+.foot__form button { background: none; border: 0; cursor: pointer; color: var(--accent); display: grid; place-items: center; }
+.foot__form button:hover { color: var(--white); }
+.foot__small { font-size: 14px; color: var(--fg-dim); margin-top: 14px; }
+
+.foot__social a {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 18px 0; border-bottom: 1px solid var(--rule-soft);
+  font-size: clamp(19px,1.5vw,24px); font-weight: 500; letter-spacing: -.02em;
+  transition: color var(--t-fast) var(--ease-out), padding-left var(--t-med) var(--ease-out);
+}
+.foot__social a:hover { color: var(--accent); padding-left: 10px; }
+.foot__social a:last-child { border-bottom: 0; }
+
+.foot__bar {
+  display: grid; grid-template-columns: 1.1fr 1fr 1fr; gap: 24px;
+  border-top: 1px solid var(--rule-soft);
+  padding: clamp(24px,2.6vw,38px) clamp(22px,2.4vw,40px);
+  font-size: 14px; color: var(--fg-dim);
+}
+.foot__bar strong { color: var(--white); font-weight: 600; }
+.foot__phone {
+  display: block; font-size: clamp(26px,2.4vw,38px); font-weight: 600;
+  letter-spacing: -.03em; color: var(--white); margin-top: 8px;
+}
+.foot__phone:hover { color: var(--accent); }
+.foot__status { display: inline-flex; align-items: center; gap: 7px; font-size: 12px;
+  letter-spacing: .08em; text-transform: uppercase; }
+.foot__status::before {
+  content: ""; width: 7px; height: 7px; border-radius: 50%; background: #35D07F;
+  box-shadow: 0 0 0 3px rgba(53,208,127,.2);
+}
+
+/* ---------------------------------------------------------- responsive -- */
+@media (max-width: 1024px) {
+  .foot__grid { grid-template-columns: 1fr 1fr; }
+  .foot__col:nth-child(2n) { border-right: 0; }
+  .foot__col { border-bottom: 1px solid var(--rule-soft); }
+  .foot__bar { grid-template-columns: 1fr; }
+}
+@media (max-width: 720px) {
+  .nav__social { display: none; }
+  .nav__inner { grid-template-columns: 1fr auto; }
+  .nav__mark { justify-self: start; opacity: 1; pointer-events: auto; }
+  .menu__body { grid-template-columns: 1fr; align-content: start; padding-top: 4vh; gap: 28px; }
+  .menu__links { justify-items: start; }
+  .menu__legal { justify-items: start; }
+  .menu__clock { margin-top: 3vh; }
+  .foot__grid { grid-template-columns: 1fr; }
+  .foot__col { border-right: 0; }
+}
