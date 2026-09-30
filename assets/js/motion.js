@@ -322,6 +322,8 @@
     const specs = els.map(el => ({
       el,
       driver: el.dataset.bind,
+      // some bindings only make sense with room to move — see data-bind-min
+      minW: parseFloat(el.dataset.bindMin) || 0,
       // The showcase's media is a sibling of its track, not a descendant of it,
       // so fall back to the named track anywhere in the document.
       track: el.closest('[data-bind-track]')
@@ -350,8 +352,13 @@
     }
 
     function frame() {
-      const vh = innerHeight;
+      const vh = innerHeight, vw = innerWidth;
       specs.forEach(s => {
+        if (s.minW && vw < s.minW) {
+          // clear any transform we left behind on a wider viewport
+          if (s.el.style.transform) s.el.style.transform = '';
+          return;
+        }
         const p = progressFor(s, vh);
         const t = [];
         if (s.x)     t.push(`translateX(${lerp(s.x[0], s.x[1], p).toFixed(2)}px)`);

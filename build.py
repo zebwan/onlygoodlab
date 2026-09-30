@@ -312,10 +312,10 @@ def build_home():
     for row in range(3):
         a, b = C.SHOWCASE_VISUALS[row * 2], C.SHOWCASE_VISUALS[row * 2 + 1]
         pairs += f"""<div class="simgs__row">
-  <figure class="simgs__c" data-bind="enter" data-bind-x="-350,0">
+  <figure class="simgs__c" data-bind="enter" data-bind-x="-350,0" data-bind-min="861">
     <img src="assets/img/visuals/{e(a)}.webp" alt="" loading="lazy" width="350" height="540">
   </figure>
-  <figure class="simgs__c" data-bind="enter" data-bind-x="350,0">
+  <figure class="simgs__c" data-bind="enter" data-bind-x="350,0" data-bind-min="861">
     <img src="assets/img/visuals/{e(b)}.webp" alt="" loading="lazy" width="350" height="540">
   </figure>
 </div>"""

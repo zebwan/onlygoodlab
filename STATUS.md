@@ -151,6 +151,12 @@ Fixed after a full-page sweep at 390px that flags any screen which is >80% one f
 
 Home page dropped from 20,293px to 18,053px and no longer has a single near-empty screen.
 
+**The showcase does not overlap on phones.** Its whole mechanic is images scrolling *over* a
+centred headline, which needs width — at 390px there is no room either side, so the images sat
+half off-screen and covered the copy. Below **860px** the panel stops being sticky, the slide
+binding opts out (`data-bind-min="861"`), and the six visuals become a plain full-bleed 2-up
+grid underneath the statement. Above 860px nothing changed: still pinned, still sliding.
+
 ## Launch blockers — content, not code
 
 1. **Testimonials** — six invented quotes and attributions, still the template's. OGL supplied

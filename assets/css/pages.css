@@ -224,8 +224,27 @@
   width: 350px; height: 540px; object-fit: cover; display: block;
 }
 @media (max-width: 1024px) { .simgs__c img { width: 250px; height: 385px; } }
-@media (max-width: 720px)  { .simgs__c img { width: 180px; height: 277px; }
-  .simgs { gap: 7vh; padding-block: 7vh; } }
+
+/* --- phones: break the overlap ------------------------------------------
+   The showcase works by scrolling images OVER a centred headline. That needs
+   width: at 390px there is no room either side, so the images end up half
+   off-screen and sitting on top of the copy. Below 860px the panel stops
+   being sticky and the visuals become a plain two-up grid underneath it.
+   ------------------------------------------------------------------------ */
+@media (max-width: 860px) {
+  .stmt {
+    position: relative; height: auto; min-height: 66svh;
+    padding-block: clamp(70px, 16vw, 130px);
+  }
+  .stmt__in { padding-inline: var(--gutter); }
+  .simgs {
+    padding-block: 0 clamp(40px, 10vw, 80px);
+    display: grid; gap: 12px;
+  }
+  .simgs__row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .simgs__c { transform: none !important; }
+  .simgs__c img { width: 100%; height: auto; aspect-ratio: 4/5; }
+}
 
 /* ========================================================== WORKS ======== */
 /* `position:relative` is load-bearing: this is the opaque section that covers
