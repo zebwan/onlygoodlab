@@ -1074,6 +1074,9 @@ def main():
         print("\n  pruned stale pages: " + ", ".join(gone))
     print(f"\n{len(built)+total} pages written to {ROOT}")
 
+    import runpy             # keep the /v1/ copy in step
+    runpy.run_path(os.path.join(ROOT, "_three", "v1.py"), run_name="__main__")
+
 
 if __name__ == "__main__":
     main()

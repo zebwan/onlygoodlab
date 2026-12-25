@@ -13,6 +13,13 @@ python3 compress_media.py # export masters -> web video, posters and visuals
 Nothing to install — the only requirements are Python 3 and, for the media script, `ffmpeg`
 and Pillow.
 
+## Versions
+
+| Link | What it is |
+|---|---|
+| `/` and `/v1/` | the current site; `/v1/` is a copy made by `_three/v1.py`, run by `build.py` |
+| `/v2/` `/v3/` `/v4/` | three alternative designs, each built by `python3 _three/<version>/build.py` |
+
 ## Structure
 
 | Path | What it is |

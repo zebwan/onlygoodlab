@@ -42,7 +42,7 @@ def shell(body, cls=""):
 <div><h2>Lab</h2><a href="{{H}}notes.html">Notes</a><a href="{{H}}lab.html">Pricing</a><a href="{{H}}privacy.html">Privacy</a><a href="{{H}}terms.html">Terms</a></div>
 <div><h2>Social</h2><a href="{D.IG}" target="_blank" rel="noopener">Instagram</a><a href="{D.WA}" target="_blank" rel="noopener">WhatsApp</a><a href="mailto:{D.S['email']}">Email</a></div></div>
 <form class="news" novalidate><label for="nl">Get our notes</label><div><input id="nl" type="email" name="email" placeholder="you@email.com" autocomplete="email" required><button aria-label="Write to us from this address">→</button></div><p class="news-msg" role="status"></p></form></div>
-<div class="foot-bot"><p class="foot-word" aria-label="Only Good Lab"><span>ONLY GOOD</span></p><div class="foot-side">{FLASK}<p>© 2026 Only Good Lab</p></div></div></div></footer>'''
+<div class="foot-bot"><p class="foot-word" aria-label="Only Good Lab"><span>ONLY GOOD</span><span>LAB</span></p><div class="foot-side">{FLASK}<p>© 2026 Only Good Lab</p></div></div></div></footer>'''
 def state(txt, tag="p", cls=""): return f'<{tag} class="state {cls}" data-redact>{txt}</{tag}>'
 def btn(t, u, ext=False): return f'<a class="btn" href="{u}"{" target=_blank rel=noopener" if ext else ""}><span>{t}</span></a>'
 def shot(p, *a, **k): return img(p, *a, **k)

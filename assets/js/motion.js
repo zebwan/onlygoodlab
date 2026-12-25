@@ -823,6 +823,8 @@
     /* --- lightbox ------------------------------------------------------ */
     const box = document.querySelector('[data-lightbox]');
     if (!box) return;
+    // the shared assets folder, taken from this script's own address, so /v1/ works too
+    const ASSETS = new URL('../', document.querySelector('script[src*="js/motion.js"]').src).href;
     const player = box.querySelector('[data-lightbox-video]');
     const cap = box.querySelector('[data-lightbox-cap]');
     let lastFocus = null;
@@ -830,8 +832,8 @@
     function open(card) {
       const slug = card.dataset.video;
       player.classList.toggle('is-wide', card.classList.contains('vidcard--wide'));
-      player.poster = `assets/img/video/${slug}.webp`;
-      player.src = `assets/video/${slug}.mp4`;      // first byte fetched here, not before
+      player.poster = `${ASSETS}img/video/${slug}.webp`;
+      player.src = `${ASSETS}video/${slug}.mp4`;      // first byte fetched here, not before
       cap.textContent = `${card.dataset.brand} — ${card.dataset.caption}`;
       box.hidden = false;
       document.body.classList.add('is-locked');
