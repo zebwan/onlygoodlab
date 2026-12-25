@@ -347,33 +347,58 @@ TESTIMONIALS = [
      "Working with the team was a game-changer. Their attention to detail and unique design solutions helped elevate our client's brand significantly."),
 ]
 
-# PLACEHOLDER — template journal entries retained as scaffolding.
-JOURNAL = [
-    {"slug": "micro-interactions", "title": "The Evolution of Micro-Interactions",
-     "excerpt": "Small animations, big impact: how subtle movements shape user experience.",
-     "date": "12 August 2025", "cat": "Design", "read": "5 min",
-     "image": "assets/img/journal-1.jpg"},
-    {"slug": "digital-ecology", "title": "Digital Ecology in Practice",
-     "excerpt": "How eco-conscious design choices impact our digital carbon footprint.",
-     "date": "28 July 2025", "cat": "Practice", "read": "6 min",
-     "image": "assets/img/journal-2.jpg"},
-    {"slug": "typography-trends", "title": "Typography Trends",
-     "excerpt": "How modern typography is changing the way we communicate online.",
-     "date": "9 July 2025", "cat": "Craft", "read": "4 min",
-     "image": "assets/img/journal-3.jpg"},
-    {"slug": "ai-driven-design", "title": "AI-Driven Design",
-     "excerpt": "How artificial intelligence is transforming the creative process.",
-     "date": "21 June 2025", "cat": "Technology", "read": "7 min",
-     "image": "assets/img/journal-4.jpg"},
-    {"slug": "design-systems", "title": "Design Systems",
-     "excerpt": "The bridge between creativity and consistency across a growing brand.",
-     "date": "3 June 2025", "cat": "Systems", "read": "6 min",
-     "image": "assets/img/journal-5.jpg"},
-    {"slug": "retainer-model", "title": "Why the Retainer Model Works",
-     "excerpt": "What changes when creative support is continuous rather than one-off.",
-     "date": "16 May 2025", "cat": "Practice", "read": "5 min",
-     "image": "assets/img/journal-6.jpg"},
-]
+# Written from the rate card. Shared by every version of the site.
+JOURNAL = [{'slug': 'how-to-read-our-rate-card',
+  'title': 'How to read our rate card',
+  'excerpt': 'We publish our prices, so you can plan before you talk to us. Here is what each part means.',
+  'date': '25 December 2026',
+  'cat': 'Pricing',
+  'read': '3 min',
+  'image': 'assets/img/journal-1.jpg',
+  'body': [('Retainers are monthly',
+            'Social Media Management runs as a retainer, billed monthly with a minimum commitment of three '
+            'months. It starts at RM 1,500 a month. Traffic & Leads Management starts at RM 800 a month.'),
+           ('Websites are one project, one price',
+            'A landing page is RM 2,000, a custom CMS site of up to five pages is RM 2,500 and a business '
+            'website of up to ten pages is RM 4,500. Each one includes a free domain for the first year and '
+            'launch support.'),
+           ('Ad spend is always separate',
+            'The money you spend on Meta or Google goes straight from you to the platform. It is never part '
+            'of our fee, and paid ads management is an add-on unless your package lists it.'),
+           ('Some work is quoted',
+            'Corporate and commercial shoots depend on days, crew and locations, so we quote them once we '
+            'know the plan.')]},
+ {'slug': 'what-happens-in-discovery',
+  'title': 'What happens in a discovery session',
+  'excerpt': 'Every project begins the same way: a conversation before any design.',
+  'date': '25 December 2026',
+  'cat': 'Process',
+  'read': '2 min',
+  'image': 'assets/img/journal-2.jpg',
+  'body': [('We learn how the business works',
+            'We ask about your customers, your goals and what you have tried already. Good creative work '
+            'comes from clarity, and this is where we get it.'),
+           ('We agree on the foundation',
+            'Some businesses need a brand first. Some need a website, and some need content that keeps pace '
+            'with them. Discovery tells us which one comes first.'),
+           ('You leave with a timeline',
+            'Timelines depend on scope, feedback speed and revisions. You get a clear one before the work '
+            'starts, along with the number of revision rounds included.')]},
+ {'slug': 'what-a-unit-buys-you',
+  'title': 'What one unit buys you',
+  'excerpt': 'Brand Builder is sold in units, so you can spend them on whatever you need next.',
+  'date': '25 December 2026',
+  'cat': 'Brand Builder',
+  'read': '2 min',
+  'image': 'assets/img/journal-3.jpg',
+  'body': [('Small pieces cost one unit',
+            'One unit covers a digital or printed marketing piece, or a stationery item.'),
+           ('Bigger pieces cost more',
+            'A five-second animated GIF or a single backdrop is two units. Business cards are three, a 2D '
+            'logo with two variations is four, product packaging is five and a landing page is ten.'),
+           ('Pick a pack',
+            'Junior is 10 units for RM 800, Executive is 20 units for RM 1,200 and Senior is 30 units for RM '
+            '2,400. Illustration and presentation decks are quoted separately.')]}]
 
 # ---------------------------------------------------------------- about ----
 ABOUT = {
@@ -472,6 +497,24 @@ WEBSITES = [
     {"n": "10", "kind": "concept", "client": "Bakery and kopi", "title": "Tepung", "slug": "tepung", "year": "2026",
      "caption": "A neighbourhood bakery concept in Kuala Lumpur, with warm type, a daily menu and a shopfront that feels open.",
      "image": "assets/img/web/tepung.webp", "href": "https://zebwan.github.io/tepung/", "light": True},
+    {"n": "11", "kind": "concept", "client": 'Raw bird nest supplier', "title": 'Ambung', "slug": "ambung", "year": "2026",
+     "caption": 'A supplier concept from Sabah that opens on a harvest film. The film moves only as fast as you scroll.',
+     "image": "assets/three/web/ambung.webp", "href": "https://zebwan.github.io/ambung/"},
+    {"n": "12", "kind": "concept", "client": 'Matcha bar', "title": 'MATCH-AAA', "slug": "matchaaa", "year": "2026",
+     "caption": "A matcha bar concept in Kuala Lumpur's Chinatown, with big slanted type and photography shot like a long afternoon.",
+     "image": "assets/three/web/matchaaa.webp", "href": "https://zebwan.github.io/match-haa/"},
+    {"n": "13", "kind": "concept", "client": 'Bakery', "title": 'Weekend Crumbs', "slug": "weekendcrumbs", "year": "2026",
+     "caption": 'A Bangsar bakery concept. A ribbon of dough follows you down the page, past the croissants and into the menu.',
+     "image": "assets/three/web/weekendcrumbs.webp", "href": "https://zebwan.github.io/weekendcrumbs/"},
+    {"n": "14", "kind": "concept", "client": 'Burger shop', "title": "Din's Smash Burgers", "slug": "dins", "year": "2026",
+     "caption": 'A Petaling Jaya burger concept with loud lettering, a burger with a face and a menu you can order from.',
+     "image": "assets/three/web/dins.webp", "href": "https://zebwan.github.io/dins-crave/", "light": True},
+    {"n": "15", "kind": "concept", "client": 'Café', "title": 'Half Past Nine', "slug": "halfpastnine", "year": "2026",
+     "caption": 'A slow-morning café concept in TTDI, built around hand-drawn line art and a simple way to book a table.',
+     "image": "assets/three/web/halfpastnine.webp", "href": "https://zebwan.github.io/halfpastnine/", "light": True},
+    {"n": "16", "kind": "concept", "client": 'Skincare store', "title": 'Embun', "slug": "embun", "year": "2026",
+     "caption": 'A Malaysian skincare store concept with collections, product pages and a working bag.',
+     "image": "assets/three/web/embun.webp", "href": "https://zebwan.github.io/embun/"},
 ]
 
 WEB_GROUPS = [

@@ -12,6 +12,7 @@ h2{font-size:32px;line-height:1.1;font-weight:400;letter-spacing:-.03em}h2 em{le
 .eb{font:400 10.5px/16.8px "Krona One",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--lab)}[data-tone=dark] .eb{color:var(--mid)}
 .big{font:400 96px/.85 var(--con);letter-spacing:-.01em;text-transform:uppercase}
 .go{display:inline-flex;align-items:center;gap:8px;font-size:24px;line-height:26.4px;font-weight:500;letter-spacing:-.02em}.go span{display:inline-flex}.go i{font-style:normal;display:inline-block;transition:transform .5s var(--out)}.go svg{width:20px;transition:transform .5s var(--out)}
+.sc>div>p{font-size:18px;line-height:28px;padding:14px 0 12px}.faq-p{text-align:center;margin:-36px 0 48px;font-size:18px}.ind-p{margin:-16px 0 32px;font-size:18px}.inds{display:grid;grid-template-columns:repeat(3,1fr);gap:0 32px;margin-bottom:72px}.inds p{display:flex;justify-content:space-between;border-bottom:1px solid rgba(243,244,246,.25);padding:10px 0}.inds b{font-weight:500}.bt p{margin-top:auto}.a4 .st-h{margin-top:0}.stats{grid-template-columns:repeat(4,1fr)!important}.cus{padding:0 0 96px;text-align:center}.cus p{margin:8px 0 24px;font-size:18px}
 @media(hover:hover){.go:hover i{animation:lt .55s var(--out) backwards;animation-delay:calc(var(--i,0)*18ms)}.go:hover svg{transform:translateX(7px)}}@keyframes lt{40%{transform:translateY(-35%) rotate(-5deg)}}
 .r{text-align:right}.wavy{text-decoration:underline wavy 1px;text-underline-offset:5px}.wavy:hover{color:var(--deep)}
 /* preloader */
@@ -95,3 +96,5 @@ h2{font-size:32px;line-height:1.1;font-weight:400;letter-spacing:-.03em}h2 em{le
 .prs{padding:56px 0}.ph+.prs{margin-top:56px}.pt{padding:20px;grid-template-columns:1fr}.pt ul{columns:1}.nt ul{grid-template-columns:1fr;gap:40px}.nt{padding:48px 0 64px}.art .copy{margin:36px 0 64px}.lead{font-size:20px;line-height:29px}.cgr{grid-template-columns:1fr;margin-top:48px;margin-bottom:64px}.cgr form{order:-1}.ct{padding-top:116px}.hv{grid-template-columns:1fr;gap:0}.drop{display:none}.film button{right:0}}
 @media(hover:none){.cur{display:none}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;transition-delay:0s!important}.js .rv{opacity:1;transform:none}.wr span{opacity:1}}
+@media(max-width:1199px){.stats{grid-template-columns:1fr 1fr!important}}
+@media(max-width:767px){.cus{padding-bottom:56px}.inds{grid-template-columns:1fr;margin-bottom:40px}.faq-p{margin:-16px 0 28px}}

@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """Shared words and work for the three extra OGL sites (v2, v3, v4).
 Everything factual comes from ../content.py (company profile, rate card, supplied portfolio).
-Added here: six more concept websites, brand groupings and three notes written from the rate card."""
+Added here: the brand groupings, which the main site shows piece by piece."""
 import os, sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 import content as C
@@ -13,26 +13,9 @@ S["description"] = "A digital creative studio in Kota Damansara, Selangor. Brand
 WA = "https://wa.me/601115456770"
 IG = "https://www.instagram.com/onlygoodlab"
 
-NEW = [
- dict(slug="ambung", title="Ambung", client="Raw bird nest supplier", img="ambung", href="https://zebwan.github.io/ambung/",
-      caption="A supplier concept from Sabah that opens on a harvest film. The film moves only as fast as you scroll."),
- dict(slug="matchaaa", title="MATCH-AAA", client="Matcha bar", img="matchaaa", href="https://zebwan.github.io/match-haa/",
-      caption="A matcha bar concept in Kuala Lumpur's Chinatown, with big slanted type and photography shot like a long afternoon."),
- dict(slug="weekendcrumbs", title="Weekend Crumbs", client="Bakery", img="weekendcrumbs", href="https://zebwan.github.io/weekendcrumbs/",
-      caption="A Bangsar bakery concept. A ribbon of dough follows you down the page, past the croissants and into the menu."),
- dict(slug="dins", title="Din's Smash Burgers", client="Burger shop", img="dins", href="https://zebwan.github.io/dins-crave/",
-      caption="A Petaling Jaya burger concept with loud lettering, a burger with a face and a menu you can order from."),
- dict(slug="halfpastnine", title="Half Past Nine", client="Café", img="halfpastnine", href="https://zebwan.github.io/halfpastnine/",
-      caption="A slow-morning café concept in TTDI, built around hand-drawn line art and a simple way to book a table."),
- dict(slug="embun", title="Embun", client="Skincare store", img="embun", href="https://zebwan.github.io/embun/",
-      caption="A Malaysian skincare store concept with collections, product pages and a working bag."),
-]
 WEB = []
 for w in C.WEBSITES:
-    WEB.append(dict(slug=w["slug"], title=w["title"], client=w["client"], kind=w["kind"], caption=w["caption"], href=w["href"], image=w["image"], type="Website"))
-for w in NEW:
-    WEB.append(dict(slug=w["slug"], title=w["title"], client=w["client"], kind="concept", caption=w["caption"], href=w["href"],
-                    image=f"assets/three/web/{w['img']}.webp", type="Website"))
+    WEB.append(dict(slug=w["slug"], title=w["title"], client=w["client"], kind=w["kind"], year=w["year"], caption=w["caption"], href=w["href"], image=w["image"], type="Website"))
 WEBBY = {w["slug"]: w for w in WEB}
 
 BRANDS = [
@@ -67,52 +50,71 @@ BRAND = [dict(slug=a, title=b, sector=c, visuals=d, videos=e, caption=f, type=("
               image=(vis(d[0]) if d else poster(e[0]))) for a, b, c, d, e, f in BRANDS]
 BRANDBY = {b["slug"]: b for b in BRAND}
 
-SERVICES = [
- dict(key="branding", name="Digital Branding", line="Bringing clarity and consistency to how a business communicates, visually, verbally and digitally.",
-      items=["Brand Guidelines", "2D Logo", "Stationery", "Business Cards", "Product Packaging", "Presentation Deck"]),
- dict(key="websites", name="Websites", line="Landing pages, custom CMS sites and full business websites, with one year of free domain and launch support.",
-      items=["Web & UI/UX Design", "Landing Page", "Custom CMS Page", "Business Website", "E-Commerce", "Payment Gateway"]),
- dict(key="video", name="Video Production", line="Reels, brand films and event coverage, from pre-production planning to the final edit.",
-      items=["Short-form Reels", "Corporate Video", "Commercial Campaign", "Event Coverage", "2D Animation"]),
- dict(key="social", name="Social Media", line="Monthly retainers that cover planning, captions, design and a clear performance summary.",
-      items=["Facebook & Instagram", "Feed Posts", "Caption Writing", "Channel Management", "Monthly Insights"]),
- dict(key="ads", name="Ads & SEO", line="Audience research, campaign set-up and optimisation, so the work you publish gets seen by the right people.",
-      items=["Digital Ads", "Search Engine Optimisation", "Data Analytics", "Content Angles", "Campaign Management"]),
-]
-STATS = [("70%", "Revenue growth achieved", "for clients in one year"), ("50+", "Satisfied clients", "trust us with their ideas"), ("12", "Industries worked across", "from finance to food")]
-
-NOTES = [
- dict(slug="how-to-read-our-rate-card", title="How to read our rate card", kind="Pricing", read="3 min",
-  intro="We publish our prices, so you can plan before you talk to us. Here is what each part means.",
-  body=[("Retainers are monthly", "Social Media Management runs as a retainer, billed monthly with a minimum commitment of three months. It starts at RM 1,500 a month. Traffic & Leads Management starts at RM 800 a month."),
-        ("Websites are one project, one price", "A landing page is RM 2,000, a custom CMS site of up to five pages is RM 2,500 and a business website of up to ten pages is RM 4,500. Each one includes a free domain for the first year and launch support."),
-        ("Ad spend is always separate", "The money you spend on Meta or Google goes straight from you to the platform. It is never part of our fee, and paid ads management is an add-on unless your package lists it."),
-        ("Some work is quoted", "Corporate and commercial shoots depend on days, crew and locations, so we quote them once we know the plan.")]),
- dict(slug="what-happens-in-discovery", title="What happens in a discovery session", kind="Process", read="2 min",
-  intro="Every project begins the same way: a conversation before any design.",
-  body=[("We learn how the business works", "We ask about your customers, your goals and what you have tried already. Good creative work comes from clarity, and this is where we get it."),
-        ("We agree on the foundation", "Some businesses need a brand first. Some need a website, and some need content that keeps pace with them. Discovery tells us which one comes first."),
-        ("You leave with a timeline", "Timelines depend on scope, feedback speed and revisions. You get a clear one before the work starts, along with the number of revision rounds included.")]),
- dict(slug="what-a-unit-buys-you", title="What one unit buys you", kind="Brand Builder", read="2 min",
-  intro="Brand Builder is sold in units, so you can spend them on whatever you need next.",
-  body=[("Small pieces cost one unit", "One unit covers a digital or printed marketing piece, or a stationery item."),
-        ("Bigger pieces cost more", "A five-second animated GIF or a single backdrop is two units. Business cards are three, a 2D logo with two variations is four, product packaging is five and a landing page is ten."),
-        ("Pick a pack", "Junior is 10 units for RM 800, Executive is 20 units for RM 1,200 and Senior is 30 units for RM 2,400. Illustration and presentation decks are quoted separately.")]),
-]
-FAQ = [
- ("Are paid ads included in the packages?", "Paid ads management and monitoring are not included by default. They are available as an add-on, depending on your needs and budget."),
- ("Is ad spend included in the price?", "No. All ad spend is separate and paid directly by the client to the platform."),
- ("How long does each project take?", "Timelines vary with scope, feedback speed and revisions. A clear timeline is shared during discovery or onboarding."),
- ("How many revision rounds are included?", "Each project includes a fixed number of revision rounds. More can be arranged if needed."),
- ("How do we get started?", "Every project begins with a discovery session to understand your brand, goals and direction before any work starts."),
- ("Do you work with small businesses?", "Yes. Only Good Lab works with small and medium-sized businesses, as a long-term partner rather than a one-off vendor."),
-]
-UNITS = [("Digital marketing collateral","1"),("Marketing collateral","1"),("Stationery","1"),("2D animation (5-second GIF)","2"),("Backdrop design","2"),("Business cards","3"),("2D logo (2 variations)","4"),("Product packaging","5"),("Landing page","10")]
+# ---------------------------------------------------------------- the words
+# One set of wording for every version. All of it comes from the main site
+# (content.py and build.py), so change it there and rebuild. same_words.py checks it.
+import importlib.util as _u, re as _re, html as _h
+_ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+_s = _u.spec_from_file_location("ogl_v1_build", os.path.join(_ROOT, "build.py")); _b = _u.module_from_spec(_s); _s.loader.exec_module(_b)
+def meta(page):
+    """Browser title and description of the same page on the main site."""
+    t = open(os.path.join(_ROOT, page), encoding="utf-8").read()
+    return tuple(_h.unescape(_re.search(p, t).group(1)) for p in (r"<title>([^<]*)</title>", r'<meta name="description" content="([^"]*)"'))
+NAV = C.NAV
+LEGAL_NAV = [x for x in C.LEGAL_NAV if x[0] != "404"]
+AGENCY = "We Are Your Digital Agency"
+H1A, H1B = C.HOME_HERO["h1_line1"], C.HOME_HERO["h1_line2"]
+TAG = S["tagline"]
+CLARITY = C.HOME_STATEMENT["lines"]
+CLARITY_P = C.HOME_STATEMENT["body"]
+GROWTH_H, GROWTH_P, HOW_BTN = C.HIGHLIGHT["kicker"], C.HIGHLIGHT["body"], C.HIGHLIGHT["cta"][0]
+WHAT, WHAT_P = "What we do", "A small number of services, executed with discipline and consistency."
+SERVICES = [dict(key=k, name=x["name"], line=x["blurb"], items=x["items"]) for k, x in zip(("creative", "digital", "ongoing"), C.SERVICES)]
+WHY, WHY_H, WHY_P = "Why choose us", "Partnership, not just projects.", "We focus on a small number of services and execute them with discipline."
+BENEFITS = [(b["title"], b["body"]) for b in C.BENEFITS]
+PROCESS = C.PROCESS
+RATES_H, RATES_P = "Published rates. No hidden fees.", "The complete rate card covers websites, ads, video and brand work."
+FAQ, FAQ_H, FAQ_P = C.FAQ, "Quick, clear answers.", "The questions clients ask before we start."
+CUSTOM_H, CUSTOM_P = "Need something custom?", "Need something outside the box? We've got you."
+A = C.ABOUT
+IND, IND_K, IND_H, IND_P = C.INDUSTRIES, "Where we have worked", "Twelve industries, one way of working.", "The share of our work by sector, as recorded in our company profile."
+WORK_K, WORK_H = "Selected work", "Work built in the Lab."
+WORK_P = f"Websites, visuals and video, made for brands across {len(set(v['sector'] for v in C.VISUALS + C.VIDEOS))} sectors."
+STAT_H = "Behind every statistic is a business that needed clarity."
+LIVE_H, LIVE_P = C.WEB_GROUPS[0][1:]
+CON_H, CON_P = C.WEB_GROUPS[1][1:]
+VIS_H, VIS_P = "Design that holds a feed together.", "Campaign and social work across property, wellness, retail and F&B."
+VID_H, VID_P = "Made to stop the scroll.", "Product reels, brand films and event coverage."
+JOUR_K, JOUR_H, JOUR_P = "Journal", "Notes from the Lab.", "Writing on branding, digital foundations and how we build."
+JOUR_HOME, JOUR_HOME_P = "Straight from the Lab.", "Notes on branding, digital foundations and the work we build."
+CTA_K, CTA_H, CTA_P = C.CTA["eyebrow"], C.CTA["title"], C.CTA["body"]
+BOOK, PRICES, ALLWORK, VIEWWORK, PLANS, READ = "Book a call", "See pricing", "View all work", "View our work", "Explore plans", "Read the journal"
+CON = C.CONTACT
+CON_H1 = CON["h1_1"] + " " + CON["h1_2"]
+NEWS_H, NEWS_P, NEWS_S = C.NEWSLETTER["title"], C.NEWSLETTER["body"], C.NEWSLETTER["small"]
+OPEN = "Open for projects"
+FOOT_P = "Only Good Lab is a digital creative studio working with small and medium-sized businesses on branding, websites and ongoing creative support."
+OPERATED = f"Operated by {S['entity']} ({S['entity_no']})."
+COPYR = "© 2026 Only Good Lab — All rights reserved."
+METRICS = [(f"{m['to']}{m['suffix']}", m["label"]) for m in C.METRICS]
+NOTES = [dict(slug=j["slug"], title=j["title"], kind=j["cat"], read=j["read"], date=j["date"], intro=j["excerpt"], body=j["body"]) for j in C.JOURNAL]
 PRICING = C.PRICING
-LEGAL = {
- "privacy": ("Privacy Policy", [("What we collect","When you write to us we receive the details you choose to send, such as your name, contact details and what you need help with."),("How we use it","We use those details to reply to you and to prepare a quote or a project. We do not sell them."),("Your choices","Ask us to correct or delete your details at any time by writing to hello@onlygoodlab.com.")]),
- "terms": ("Terms of Use", [("This website","These terms cover the use of this website. Project work is covered by the separate agreement we sign with each client."),("The work shown","Client names and artwork belong to their owners and are shown as examples of our work. Projects marked as concepts are our own studies, and the businesses in them are fictional."),("Prices","Prices are from our published rate card and may change. The quote you receive is the one that counts.")]),
-}
+RATE_K, RATE_H = "Rate card", "Published rates."
+UNITS = next(p["units"] for p in PRICING if p["key"] == "brand")
+LEGAL_D = "Last updated 29 September 2026."
+LEGAL = {k: (t, list(b) + [("Contact", f"Questions about this page: {S['email']} or {S['phone']}.")]) for k, (t, b) in _b.LEGAL_BODIES.items()}
+def kind(p):
+    """What a project is called, the same everywhere."""
+    if p["type"] == "Website": return "Concept" if p["kind"] == "concept" else "Live website"
+    return "Visuals and video" if p["visuals"] and p["videos"] else "Video" if p["videos"] else "Visuals"
+def line(p):
+    """One sentence on what kind of work it is, taken from the main site's Work page."""
+    if p["type"] == "Website": return (CON_P if p["kind"] == "concept" else LIVE_P) + "."
+    return f"{VIS_H} {VIS_P}" if p["visuals"] else f"{VID_H} {VID_P}"
+def facts(p):
+    """The same fact list the main site's project pages use."""
+    if p["type"] == "Website": return [("Client", p["client"]), ("Year", p["year"]), ("Type", "Website"), ("Studio", S["name"])]
+    return [("Client", p["title"]), ("Type", kind(p)), ("Studio", S["name"])]
 
 # what kind of business each website is for (the live ones only carry the client's name)
 SECTOR = {"motosaka": "Automotive detailing", "9ners": "Car and bike detailing", "nelfar": "Property management", "aksb": "Highway engineering"}

@@ -3,7 +3,7 @@ const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,fine=matchMedia
 let lenis=null;if(window.Lenis&&!calm&&fine){lenis=new Lenis({lerp:.1,anchors:true});const t=n=>{lenis.raf(n);requestAnimationFrame(t)};requestAnimationFrame(t)}
 /* ---- statements: every line starts blacked out, then is typed clear */
 const split=el=>{if(!el._src)el._src=el.innerHTML;el.innerHTML=el._src;const words=[];
- const walk=(n,b)=>{n.childNodes.forEach(c=>{if(c.nodeType===3)c.textContent.split(/(\s+)/).forEach(w=>{if(!w)return;words.push({w,b})});else walk(c,1)})};walk(el,0);
+ const walk=(n,b)=>{n.childNodes.forEach(c=>{if(c.nodeType===3)(c.textContent.match(/\s+|[^\s-]+-*|-+/g)||[]).forEach(w=>words.push({w,b}));else walk(c,1)})};walk(el,0);
  el.innerHTML='';const sp=words.map(o=>{const s=document.createElement(o.b?'b':'span');s.textContent=o.w;el.append(s);return{...o,s}});
  const lines=[];let top=null;sp.forEach(o=>{if(!o.w.trim()){if(lines.length)lines.at(-1).push(o);return}const y=o.s.offsetTop;if(top===null||y>top+8){lines.push([]);top=y}lines.at(-1).push(o)});
  const label=el.textContent;el.innerHTML='';lines.forEach((l,i)=>{while(l.length&&!l.at(-1).w.trim())l.pop();const ln=document.createElement('span');ln.className='ln';const txt=document.createElement('span');l.forEach(o=>{const s=document.createElement(o.b?'b':'span');s.textContent=o.w;txt.append(s)});ln.append(txt);if(!el._done&&!calm)ln.append(document.createElement('i'));el.append(ln);if(i<lines.length-1)el.append(' ')});};

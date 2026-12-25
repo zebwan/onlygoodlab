@@ -689,7 +689,7 @@ def build_work():
   <section class="section field">
     <div class="wrap">
       {sec_title("Visuals", "social & campaign design", "Design that holds a feed together.",
-                 "Campaign and social work across property, wellness, retail and F&amp;B.")}
+                 "Campaign and social work across property, wellness, retail and F&B.")}
       <div class="vgrid">{vis}</div>
     </div>
   </section>
@@ -851,24 +851,7 @@ def build_journal():
 <section class="section field">
   <div class="wrap">
     <div class="prose"{reveal('up')}>
-      <p><strong>PLACEHOLDER ARTICLE.</strong> This post keeps the template's topic so the
-      article layout can be reviewed. Replace the body with real editorial before launch.</p>
-      <h2>Why this matters</h2>
-      <p>Only Good Lab is a digital creative studio focused on helping small and medium-sized
-      businesses build strong foundations for growth. We specialise in branding, websites, and
-      ongoing creative support, working as a long-term partner rather than a one-off vendor.</p>
-      <blockquote>Good creative and digital work comes from clarity, structure, and care, not
-      scale or spectacle.</blockquote>
-      <h2>How we approach it</h2>
-      <p>We do not aim to be everything to everyone. Instead, we focus on a small number of
-      services and execute them with discipline and consistency.</p>
-      <ul>
-        <li>Discovery before any work starts</li>
-        <li>A fixed number of revision rounds, agreed up front</li>
-        <li>A clear timeline shared at onboarding</li>
-      </ul>
-      <p>Our work is built in the Lab, carefully, collaboratively, and with long-term clarity
-      in mind.</p>
+      {"".join(f"<h2>{e(h)}</h2><p>{e(p)}</p>" for h, p in j["body"])}
     </div>
   </div>
 </section>

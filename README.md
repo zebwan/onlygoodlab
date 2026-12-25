@@ -18,7 +18,7 @@ and Pillow.
 | Link | What it is |
 |---|---|
 | `/` and `/v1/` | the current site; `/v1/` is a copy made by `_three/v1.py`, run by `build.py` |
-| `/v2/` `/v3/` `/v4/` | three alternative designs, each built by `python3 _three/<version>/build.py` |
+| `/v2/` `/v3/` `/v4/` | three alternative designs, each built by `python3 _three/<version>/build.py`, with the main site's wording (`python3 _three/same_words.py` checks it) |
 
 ## Structure
 
@@ -50,7 +50,7 @@ This is a **review build**. Four things must be dealt with first:
 1. **Testimonials on the home page are placeholder text from the original template.** The
    names and companies are fictional. Replace them with real client quotes or remove the
    section — do not launch with them as they are.
-2. **Journal posts are placeholder articles**, also from the template.
+2. ~~Journal posts are placeholder articles.~~ Done: three finished articles.
 3. **The contact form is not wired to anything.** It renders and validates in the browser but
    submits nowhere. Needs FormSubmit, HubSpot or SenseBeat.
 4. **Some imagery is still the original template's licensed stock** — the journal cards,

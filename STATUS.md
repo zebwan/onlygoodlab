@@ -161,7 +161,7 @@ grid underneath the statement. Above 860px nothing changed: still pinned, still 
 
 1. **Testimonials** — six invented quotes and attributions, still the template's. OGL supplied
    none. These must not go live as-is.
-2. **Journal** — six article stubs, still the template's.
+2. ~~Journal~~ — three finished articles, the template stubs are gone.
 3. **Contact form** — renders and validates but is **not wired to any handler**. Needs
    FormSubmit, HubSpot or SenseBeat.
 4. **Remaining template imagery** — the hero, showcase collage, benefit and journal images are
