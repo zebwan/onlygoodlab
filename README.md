@@ -19,6 +19,7 @@ and Pillow.
 |---|---|
 | `/` and `/v1/` | the current site; `/v1/` is a copy made by `_three/v1.py`, run by `build.py` |
 | `/v2/` `/v3/` `/v4/` | three alternative designs, each built by `python3 _three/<version>/build.py`, with the main site's wording (`python3 _three/same_words.py` checks it) |
+| `/v5/` | one page that sells the workspace, with real recordings of it. Built by `python3 build.py` inside `_three/v5`. Set `APP` at the top of that file to the workspace's address once it is online: the plan buttons then open sign-up instead of WhatsApp |
 
 ## Structure
 
