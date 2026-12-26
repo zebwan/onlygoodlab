@@ -1,3 +1,4 @@
+raise SystemExit("v5 is now edited by hand in v5/. Running this would put the old page back.")
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """OGL v5: one page that sells the workspace. It leads with the product (recordings of the
