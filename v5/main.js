@@ -52,10 +52,12 @@ $$('[data-type]').forEach(el=>{const L=el.dataset.type.split('|'),b=$('b',el);le
 if(!calm){const dr=$$('[data-drift]').map(el=>({el,on:false}));dr.forEach(o=>vis(o.el,v=>o.on=v));jobs.add(()=>dr.forEach(o=>{if(!o.on)return;const r=o.el.parentElement.getBoundingClientRect(),p=cl((innerHeight-r.top)/(innerHeight+r.height));const y=Math.round((.5-p)*56*10)/10;if(y!==o.y){o.y=y;o.el.style.transform=`translate3d(0,${y}px,0)`}}));
  const arc=$('[data-arc]');let av=false,at=null;vis(arc,v=>av=v,'300px');jobs.add(()=>{if(!av)return;const p=cl((innerHeight-arc.getBoundingClientRect().top)/innerHeight);const v=Math.round((p-.5)*-60)/10;if(v!==at){at=v;arc.style.setProperty('--turn',v)}})}
 once($$('[data-arc]'),e=>{e.classList.add('in');setTimeout(()=>e.classList.add('done'),1700)},'0px 0px -22% 0px');
+/* the members-only cards fan out when they come into view */
+once($$('[data-deck]'),e=>e.classList.add('in'),'0px 0px -18% 0px');
 /* numbers */
 once($$('[data-count]'),e=>{if(calm)return;const n=+e.dataset.count,s=performance.now(),f=t=>{const k=cl((t-s)/1500),v=1-Math.pow(1-k,4);e.textContent=Math.round(n*v);k<1?requestAnimationFrame(f):e.textContent=n};requestAnimationFrame(f)});
-/* the orbit: our mark built from dots, with real work going round it. Drag to spin. */
-{const box=$('[data-orbit]'),cv=$('canvas',box),c=cv.getContext('2d'),lab=$('.olabel',box),dir=new URL('../assets/v5/orbit/',$('script[src*="main.js"]').src).href,items=box.dataset.orbit.split(';').map(s=>{const[f,k,b]=s.split('|');return{f,k,b,im:null}}),N=items.length;
+/* the orbit: our mark built from dots, with one café's orders going round it. Drag to spin. */
+{const box=$('[data-orbit]'),cv=$('canvas',box),c=cv.getContext('2d'),lab=$('.olabel',box),dir=new URL('../assets/v5/cafe/',$('script[src*="main.js"]').src).href,items=box.dataset.orbit.split(';').map(s=>{const[f,k,b]=s.split('|');return{f,k,b,im:null}}),N=items.length;
 let W,H,S,last=0,amt=0,form=0,on=false,ang=0,vel=.00013,drag=null,front=-1;const paths=$$('.fold-mark path').map(p=>new Path2D(p.getAttribute('d')));
 const size=()=>{const d=Math.min(1.5,devicePixelRatio||1);W=box.offsetWidth;H=box.offsetHeight;S=cl(W/1280,.5,1);cv.width=W*d;cv.height=H*d;c.setTransform(d,0,0,d,0,0)};size();addEventListener('resize',()=>{size();if(calm)draw(99)});
 /* points on the two faces and along the edges of the mark */
@@ -86,7 +88,5 @@ const C=$('[data-chat]'),scenes=$$('.scene',C),nodes=$$('.node',C),wires=$$('.li
 /* windows */
 const openD=d=>{if(B.classList.contains('menu'))menu(false);openM('');d.showModal();lenis&&lenis.stop();D.documentElement.style.overflow='hidden';requestAnimationFrame(()=>requestAnimationFrame(()=>d.classList.add('on')))},closeD=d=>{d.classList.remove('on');$('video',d)?.pause();setTimeout(()=>d.close(),calm?0:300);lenis&&lenis.start();D.documentElement.style.overflow=''};
 $$('dialog').forEach(d=>{d.addEventListener('cancel',e=>{e.preventDefault();closeD(d)});d.addEventListener('click',e=>{if(e.target===d||e.target.closest('[data-close]'))closeD(d)})});
-const sd=$('#start'),form=$('form',sd),err=$('.err',sd);D.addEventListener('click',e=>{const b=e.target.closest('[data-start]');if(!b)return;const p=b.dataset.start;const r=p&&$(`[name=plan][value="${p}"]`,sd);if(r)r.checked=true;openD(sd)});
-form.addEventListener('submit',e=>{e.preventDefault();const f=new FormData(form),who=f.get('who').trim(),biz=f.get('biz').trim(),need=f.get('need').trim(),p=f.get('plan');if(!who){err.textContent='Please add your name so we know who is writing.';err.classList.add('on');form.who.focus();return}err.classList.remove('on');const t=[`Hi Only Good Lab, I'm ${who}${biz?' from '+biz:''}.`,p==='Demo'?'I would like to see a demo of the workspace.':`I would like to start with the ${p}.`,need?'What I need made: '+need:''].filter(Boolean).join('\n');open('https://wa.me/601115456770?text='+encodeURIComponent(t),'_blank','noopener')});form.who.addEventListener('input',()=>err.classList.remove('on'));
 const fd=$('#film'),fv=$('video',fd),fs=$$('[data-at]',fd),at=fs.map(b=>+b.dataset.at);$('[data-film]').onclick=()=>{load(fv);openD(fd);fv.currentTime=0;fv.play().catch(()=>{})};fs.forEach(b=>b.onclick=()=>{fv.currentTime=+b.dataset.at;fv.play().catch(()=>{})});fv.addEventListener('timeupdate',()=>{const t=fv.currentTime;fs.forEach((b,i)=>{const z=at[i+1]||fv.duration||48.6;b.classList.toggle('on',t>=at[i]&&t<z);$('i b',b).style.transform=`scaleX(${cl((t-at[i])/(z-at[i]))})`})});
 })();

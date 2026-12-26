@@ -159,3 +159,22 @@ footer{background:linear-gradient(#fff,#fff) 0 0/100% 40px no-repeat,#0a5cd6}foo
 .plans{background:radial-gradient(74% 34% at 50% 44%,rgba(135,207,255,.9),transparent 76%),linear-gradient(#0750cb,#1272e8 50%,#0750cb)}
 .stick{background:#fff;color:#04060c;box-shadow:0 -1px 0 rgba(6,20,48,.08),0 -10px 30px rgba(3,40,120,.12)}.stick .btn{background:var(--blue);color:#fff}
 @media(max-width:767px){.foot-end{padding-bottom:calc(120px + env(safe-area-inset-bottom))}}
+
+/* free account */
+.nocard{margin-top:12px;font-size:14px;line-height:20px;opacity:.85}
+.free{display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:12px 36px;margin-top:56px;padding:26px 30px;border-radius:24px;color:#fff;background:rgba(255,255,255,.14);box-shadow:inset 0 0 0 1px rgba(255,255,255,.36)}.free h3{font-size:22px;line-height:30px;letter-spacing:-.025em}.free p{margin-top:6px;font-size:16px;line-height:24px;color:rgba(255,255,255,.92)}.free .price b{color:#fff}.free+.plan-row{margin-top:52px}
+.vault{padding:112px 0 124px;overflow:clip}.vault>p.mid{margin-top:34px;text-align:center}
+.deck{position:relative;height:380px;margin-top:44px}.deck ul{position:absolute;inset:0;margin:0;padding:0;list-style:none}
+.deck li{position:absolute;left:50%;top:30px;width:240px;height:310px;margin-left:-120px;transform:translateY(60px) scale(.9);opacity:0;transition:transform 1.1s var(--E),opacity .6s;transition-delay:calc((var(--i) + 2)*60ms)}
+.deck.in li{opacity:1;transform:translate(calc(var(--i)*206px),calc(var(--i)*var(--i)*13px)) rotate(calc(var(--i)*5deg))}
+.deck span{position:relative;display:block;height:100%;padding:20px;border-radius:24px;overflow:hidden;color:#fff;background:linear-gradient(150deg,var(--g));box-shadow:0 24px 60px rgba(4,50,130,.2);animation:sway 7s ease-in-out infinite;animation-delay:calc(var(--i)*-1.3s)}
+.deck span::after{content:"";position:absolute;inset:auto -30% -34% -10%;height:80%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.55),transparent)}
+.deck span .ic{width:26px;height:26px}.deck b{display:block;margin-top:10px;font:600 19px/26px var(--head);letter-spacing:-.02em}
+.deck span i{position:relative;z-index:1;display:block;height:10px;margin-top:120px;border-radius:9px;background:rgba(255,255,255,.5)}.deck span i+i{width:62%;margin-top:10px;background:rgba(255,255,255,.34)}
+@keyframes sway{50%{transform:translateY(-9px)}}
+.keyhole{position:absolute;left:50%;top:138px;display:grid;place-items:center;width:92px;height:92px;margin-left:-46px;border-radius:30px;background:#fff;color:var(--blue);box-shadow:0 20px 50px rgba(3,40,120,.32);transform:scale(.4);opacity:0;transition:transform .7s var(--E) .5s,opacity .3s .5s}.deck.in .keyhole{transform:none;opacity:1}.keyhole .ic{width:40px;height:40px}.keyhole .sh{transform-origin:17px 11px;transition:transform .4s var(--E)}
+@media(hover:hover){.vault:has(.btn:hover) .keyhole .sh{transform:translateY(-3px) rotate(18deg)}.vault:has(.btn:hover) .keyhole{transform:scale(1.07);transition-delay:0s}}
+body:has(>.page){background:#fff;color:rgba(0,0,0,.76)}.page h1,.page h2{color:#04060c}.page{max-width:760px;margin:0 auto;padding:150px 24px 110px}.page h1{font-size:46px;line-height:1.08;letter-spacing:-.04em}.page h2{margin-top:38px;font-size:22px;line-height:30px;letter-spacing:-.02em}.page p,.page li{margin-top:12px;font-size:17px;line-height:27px}.page a{color:var(--blue)}.page ul{padding-left:20px;list-style:disc}
+@media(max-width:1100px){.deck.in li{transform:translate(calc(var(--i)*150px),calc(var(--i)*var(--i)*12px)) rotate(calc(var(--i)*6deg))}.free{grid-template-columns:1fr auto}.free .btn{grid-column:1/-1}}
+@media(max-width:767px){.nocard{margin-bottom:2px}.vault{padding:80px 0 92px}.deck{height:300px;margin-top:30px}.deck li{top:22px;width:170px;height:226px;margin-left:-85px}.deck.in li{transform:translate(calc(var(--i)*62px),calc(var(--i)*var(--i)*10px)) rotate(calc(var(--i)*7deg))}.deck span{padding:16px;border-radius:20px}.deck b{font-size:16px;line-height:22px}.deck span i{margin-top:74px}.keyhole{top:96px;width:76px;height:76px;margin-left:-38px;border-radius:25px}.vault .btn{width:calc(100% - 40px)}.free{padding:22px;margin-top:36px;gap:14px}.free .price b{font-size:36px}.page{padding:120px 20px 80px}.page h1{font-size:36px}}
+@media(prefers-reduced-motion:reduce){.deck li,.keyhole,.keyhole .sh{transition:none}.deck span{animation:none}}
