@@ -32,8 +32,6 @@ SITE = {
     "location": "Kota Damansara, Selangor",           # VERIFIED
     "timezone": "Asia/Kuala_Lumpur",
     "tz_label": "Current time zone (GMT+8)",
-    "entity": "GOVIRAL DIGITAL SDN BHD",              # VERIFIED (profile p11/p14)
-    "entity_no": "201801040129 (1302160-T)",          # VERIFIED
     "tagline": "You bring the story. We'll make sure it's scroll-stopping.",  # VERIFIED
 }
 

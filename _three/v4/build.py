@@ -18,7 +18,6 @@ def edge(s):
 def fit(s): return "" if s in MOCK or cover(s).endswith("-hand.webp") else f' fit" style="--b:{edge(s)}'
 state = D.kind
 def sect(p): return p["client"] if p["type"] == "Website" else p["sector"]
-OPER = D.OPERATED.replace("(1302160-T)", '<span style="white-space:nowrap">(1302160-T)</span>')
 PHONE, MAIL = "+60 11-1545 6770", "hello@onlygoodlab.com"
 IGI = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r=".9" fill="currentColor"/></svg>'
 WAI = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3.5 20.5l1.3-4.4A8.6 8.6 0 1 1 8 19.3z"/><path d="M9 8.2c-.6 3 3.6 7 6.6 6.6l.6-1.6-2-1.2-1 .9c-1-.4-1.900-1.300-2.300-2.300l.9-1-1.200-2z" fill="currentColor" stroke="none"/></svg>'
@@ -92,7 +91,7 @@ for n in D.NOTES:
 S.page("contact.html", *D.meta("contact.html"), shell(night(f'''<section class="ctc" id="top"><h1>{D.CON_H1}</h1><p class="cl">{D.CTA_H}<br>{D.CTA_P}</p>
 <div class="rw"><div><h2>{D.PROCESS[0][0]}</h2><p>{D.PROCESS[0][1]}</p></div><div class="rt"><a href="tel:+601115456770">{PHONE}</a><a href="{D.WA}" target="_blank" rel="noopener">WhatsApp us {WAI}</a><a href="mailto:{MAIL}">{MAIL}</a></div></div>
 <div class="rw"><div><h2>{D.RATES_H}</h2><p>{D.RATES_P}</p></div><div class="rt"><a href="{{H}}pricing.html">{D.PRICES}</a><a href="{{H}}journal.html">{D.READ}</a></div></div>
-<div class="rw"><div><h2>Studio</h2><p>{D.S["location"]}<br>{OPER}</p></div></div>
+<div class="rw"><div><h2>Studio</h2><p>{D.S["location"]}</p></div></div>
 <div class="rw"><div><h2>Elsewhere</h2><p class="so"><a href="{D.IG}" target="_blank" rel="noopener" aria-label="Instagram">{IGI}</a><a href="{D.WA}" target="_blank" rel="noopener" aria-label="Whatsapp">{WAI}</a></p></div></div></section>''', "cn"), "in"), "night-p")
 for k, (t, b) in D.LEGAL.items():
     page(f"legal/{k}.html", f'<section class="pg art"><p class="m2">{D.LEGAL_D}</p><h1>{t}</h1><div class="cy">{J(f"<h2>{e(a)}</h2><p>{e(x)}</p>" for a,x in b)}</div></section>{night()}')

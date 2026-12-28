@@ -29,7 +29,6 @@ FLASK = f'''<svg viewBox="0 0 240 230" class="lab" aria-hidden="true"><g fill="{
 <path d="M218 80c9 0 16-8 15-17-1-10-9-16-18-15-9 0-15 8-15 16 0 5 2 9 5 12l-9 8-34 8c-6 1-9 5-8 9s5 6 10 5l32-6 3 26c1 9-2 17-4 26l-8 66h17l10-50 5 50h17l-3-72c3-24 4-44-5-58-3-4-6-6-10-8z"/></g>
 {hexm(97,122,.8,"#1e90ff")}<g stroke="{INK}" stroke-width="5" stroke-linecap="round"><path d="M120 28V8M98 30 86 14M142 30l12-16M78 40 60 30M162 40l18-10"/></g></svg>'''
 
-OPER = D.OPERATED.replace("(1302160-T)", '<span style="white-space:nowrap">(1302160-T)</span>')
 NAV = [(t, "{H}" + u) for t, u in D.NAV]
 SOC = [("Whatsapp", D.WA, 1), ("Instagram", D.IG, 1), ("Email", f"mailto:{D.S['email']}", 0)]
 def shell(body, cls=""):
@@ -127,7 +126,7 @@ page("pricing.html", headline(D.RATE_K, D.RATE_H, D.TAG) + blocks + faqs(D.FAQ_H
 # ---------------------------------------------------------------- contact + legal
 rowsC = [("WhatsApp us", D.WA, 1), ("Phone", "tel:+601115456770", 0), ("Email", f"mailto:{D.S['email']}", 0), (D.PRICES, "{H}pricing.html", 0)]
 cl = "".join('<li><a href="%s"%s><span>%s</span><i>→</i></a></li>' % (u, ' target="_blank" rel="noopener"' if x else "", t) for t, u, x in rowsC)
-page("contact.html", f'<section class="ct"><h1>{D.CON_H1}</h1><p class="wl-p">{D.CON["body"]}</p><p class="case-c">{D.OPEN}</p><ul>{cl}</ul><p class="ct-d">{D.S["phone"]}<br>{D.S["email"]}<br>{D.S["location"]}<br>{OPER}</p></section>')
+page("contact.html", f'<section class="ct"><h1>{D.CON_H1}</h1><p class="wl-p">{D.CON["body"]}</p><p class="case-c">{D.OPEN}</p><ul>{cl}</ul><p class="ct-d">{D.S["phone"]}<br>{D.S["email"]}<br>{D.S["location"]}</p></section>')
 for k, (t, b) in D.LEGAL.items():
     page(f"legal/{k}.html", f'<article class="note"><p class="case-c">Legal</p><h1>{t}</h1><p class="lead">{D.LEGAL_D}</p>{"".join(f"<h2>{e(h)}</h2><p>{e(x)}</p>" for h, x in b)}</article>')
 S.write()

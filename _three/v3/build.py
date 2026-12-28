@@ -45,7 +45,7 @@ def shell(body, cls=""):
 <footer class="foot" data-tone="dark"><div class="pile" aria-label="{" ".join(w for w,_ in PILE)}"><p aria-hidden="true">{words}</p></div><div class="fl-line">{link(low(D.BOOK),"{H}contact.html")}</div><nav class="fnav" aria-label="Footer">{fl}</nav>
 <div class="fbig"><div class="finfo">{eb(low(D.OPEN))}<p>Kota Damansara, Selangor<br><a href="tel:+601115456770">+60 11-1545 6770</a><br><a href="mailto:hello@onlygoodlab.com">hello@onlygoodlab.com</a></p>{eb("instagram")}<div class="thumbs">{thumbs}</div></div>
 <div class="made"><button class="disc" data-film="{{R}}{D.reel("bon-craftsmen")}" data-t="BÖN Estates, brand film" aria-label="Play a film we made">{ring("MADE IN THE LAB • MADE IN THE LAB • MADE IN THE LAB • ",46,8,"rd")}<svg class="tri" viewBox="0 0 20 20"><path d="M6 3.5v13l11-6.5z" fill="currentColor"/></svg></button><p>made in the lab</p></div></div>
-<div class="legal"><span>{D.COPYR} {D.OPERATED}</span><span>{DOT(f'<a style="white-space:nowrap" href="{{H}}{u}">{t}</a>' for t, u in D.LEGAL_NAV)}</span></div></footer>
+<div class="legal"><span>{D.COPYR}</span><span>{DOT(f'<a style="white-space:nowrap" href="{{H}}{u}">{t}</a>' for t, u in D.LEGAL_NAV)}</span></div></footer>
 <a class="top" href="#main" aria-label="Back to top"><svg viewBox="0 0 16 16"><path d="M8 14V2M3 7l5-5 5 5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a><div class="cur" aria-hidden="true"></div>
 <dialog class="film"><button aria-label="Close the film"></button><video playsinline controls></video><p></p></dialog>'''
 

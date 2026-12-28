@@ -47,7 +47,7 @@ for v in ("v2", "v3", "v4"):
 for (v, t), fs in sorted(bad.items()): print(f"  {v} ({len(fs)}x) {t[:150]!r}  {fs[0]}")
 KEY = [D.H1A + D.H1B, D.AGENCY, D.TAG, "".join(D.CLARITY), D.CLARITY_P, D.GROWTH_P, D.WHAT_P, *[x["line"] for x in D.SERVICES], *[i for x in D.SERVICES for i in x["items"]], D.WHY_H, D.WHY_P,
        *[y for x in D.BENEFITS + D.PROCESS for y in x], D.RATES_H, *[y for x in D.FAQ for y in x], D.FAQ_H, D.FAQ_P, D.CUSTOM_H, D.CUSTOM_P, *[D.A[k] for k in ("h1", "intro", "who", "how", "pillars_body")], *[a + b for a, b in D.IND], D.IND_H, D.IND_P,
-       D.WORK_H, D.WORK_P, D.VIS_H, D.VIS_P, D.VID_H, D.JOUR_H, D.JOUR_P, D.JOUR_HOME, D.CTA_H, D.CTA_P, D.CON_H1, D.CON["body"], D.NEWS_H, D.NEWS_P, D.NEWS_S, D.OPERATED, D.COPYR, *[m[1] for m in D.METRICS],
+       D.WORK_H, D.WORK_P, D.VIS_H, D.VIS_P, D.VID_H, D.JOUR_H, D.JOUR_P, D.JOUR_HOME, D.CTA_H, D.CTA_P, D.CON_H1, D.CON["body"], D.NEWS_H, D.NEWS_P, D.NEWS_S, D.COPYR, *[m[1] for m in D.METRICS],
        *[i for g in D.PRICING for t in g["tiers"] for i in [t["name"], t["price"], t["best"], *t["items"]]], *[a + b for a, b in D.UNITS], *[x for n in D.NOTES for x in [n["title"], n["intro"], *[z for y in n["body"] for z in y]]]]
 for v in ("v2", "v3", "v4"):
     all_ = squash(norm(" ".join(" ".join(texts(f)) for f in glob.glob(f"{R}/{v}/**/*.html", recursive=True))))

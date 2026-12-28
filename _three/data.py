@@ -8,7 +8,6 @@ import content as C
 
 S = dict(C.SITE)
 S["phone"] = S["phone_display"]
-S["reg"] = S["entity"] + " " + S["entity_no"]
 S["description"] = "A digital creative studio in Kota Damansara, Selangor. Branding, websites, video and social media for small and medium-sized businesses."
 WA = "https://wa.me/601115456770"
 IG = "https://www.instagram.com/onlygoodlab"
@@ -94,7 +93,6 @@ CON_H1 = CON["h1_1"] + " " + CON["h1_2"]
 NEWS_H, NEWS_P, NEWS_S = C.NEWSLETTER["title"], C.NEWSLETTER["body"], C.NEWSLETTER["small"]
 OPEN = "Open for projects"
 FOOT_P = "Only Good Lab is a digital creative studio working with small and medium-sized businesses on branding, websites and ongoing creative support."
-OPERATED = f"Operated by {S['entity']} ({S['entity_no']})."
 COPYR = "© 2026 Only Good Lab — All rights reserved."
 METRICS = [(f"{m['to']}{m['suffix']}", m["label"]) for m in C.METRICS]
 NOTES = [dict(slug=j["slug"], title=j["title"], kind=j["cat"], read=j["read"], date=j["date"], intro=j["excerpt"], body=j["body"]) for j in C.JOURNAL]

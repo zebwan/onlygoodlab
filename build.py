@@ -205,7 +205,6 @@ def footer(depth=0):
     <div>
       <p><strong>{e(C.SITE['name'])}</strong> is a digital creative studio working with small and
       medium-sized businesses on branding, websites and ongoing creative support.</p>
-      <p style="margin-top:10px">Operated by {e(C.SITE['entity'])} ({e(C.SITE['entity_no'])}).</p>
     </div>
     <div>
       <p>© 2026 {e(C.SITE['name'])} — All rights reserved.</p>
@@ -896,9 +895,6 @@ def build_contact():
   <div class="wrap cgrid">
     <div{reveal('up')}>
       <div class="chan">{chans}</div>
-      <p class="muted" style="margin-top:22px;font-size:16px">
-        Operated by {e(C.SITE['entity'])} ({e(C.SITE['entity_no'])}).
-      </p>
       <a class="btn btn--primary" style="margin-top:22px"
          href="https://wa.me/{e(C.SITE['whatsapp'])}" target="_blank" rel="noopener">WhatsApp us{ARROW}</a>
     </div>
@@ -931,8 +927,7 @@ def build_contact():
 
 LEGAL_BODIES = {
     "privacy-policy": ("Privacy Policy", [
-        ("Who we are", f"{C.SITE['name']} is a digital creative studio operated by {C.SITE['entity']} "
-                       f"({C.SITE['entity_no']}), based in {C.SITE['location']}."),
+        ("Who we are", f"{C.SITE['name']} is a digital creative studio based in {C.SITE['location']}."),
         ("What we collect", "When you contact us we collect the name, email address, phone number and "
                             "project details you choose to give us. We do not collect payment details through this site."),
         ("How we use it", "To reply to your enquiry, to prepare a proposal, and to keep a record of work discussed."),

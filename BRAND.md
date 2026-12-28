@@ -125,7 +125,6 @@ Gradient signatures actually used by OGL:
 - Name: Only Good Lab (OGL). Established 2025.
 - Email: hello@onlygoodlab.com · Phone: +60 11-1545 6770 · Site: onlygoodlab.com
 - Location: Kota Damansara, Selangor
-- Entity named in the profile: GOVIRAL DIGITAL SDN BHD (201801040129) (1302160-T)
 - Positioning: "We Are Your Digital Agency" / "Build your brand, made in the Lab"
 - Tagline: "You bring the story. We'll make sure it's scroll-stopping."
 - Stats claimed in the profile: 70% revenue growth for clients in one year; 50+ satisfied clients.
